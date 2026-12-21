@@ -1,0 +1,31 @@
+name: Jobs Test
+on: push
+jobs:
+  validate-html:
+    runs-on: Ubuntu-latest
+
+    steps:
+      - name: get-repo-code
+        uses: actions/checkout@v7
+      - name: validate html file
+        uses: test -f index.html
+
+  validate-js:
+    runs-on: Ubuntu-latest
+    steps:
+      - name: get-repo-code
+        uses: actions/checkout@v7
+      - name: validate js file
+        uses: test -f script.js
+
+  validate-code:
+    needs: [validate-html, validate-js]
+    runs-on: Ubuntu-latest
+    steps:
+      - name: get-repo-code
+        uses: actions/checkout@v7
+
+      - name: validate js code
+        uses: node --check script.js
+      - name: validate html code
+        uses: npx  htmlhint index.html
