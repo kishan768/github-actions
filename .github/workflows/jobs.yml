@@ -1,4 +1,4 @@
-name: Jobs Test
+name: job Test
 on: push
 jobs:
   validate-html:
@@ -27,4 +27,4 @@ jobs:
       - name: validate js code
         uses: node --check script.js
       - name: validate html code
-        uses: npx  htmlhint index.html
+        uses: npx htmlhint index.html
