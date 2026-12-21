@@ -19,12 +19,11 @@ jobs:
         uses: test -f script.js
 
   validate-code:
-    needs: [validate-html, validate-js]
+    # needs: [validate-html, validate-js]
     runs-on: ubuntu-latest
     steps:
       - name: get-repo-code
         uses: actions/checkout@v7
-
       - name: validate js code
         uses: node --check script.js
       - name: validate html code
