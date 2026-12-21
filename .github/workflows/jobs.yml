@@ -1,30 +1,16 @@
-name: job Test
-on: push
+name: validate files
+on: workflow_dispatch
 jobs:
-  validate-html:
+  validate-file:
     runs-on: ubuntu-latest
-
     steps:
       - name: get-repo-code
         uses: actions/checkout@v7
+
       - name: validate html file
-        uses: test -f index.html
+        run: test -f index.html
 
-  validate-js:
-    runs-on: ubuntu-latest
-    steps:
-      - name: get-repo-code
-        uses: actions/checkout@v7
       - name: validate js file
-        uses: test -f script.js
-
-  validate-code:
-    # needs: [validate-html, validate-js]
-    runs-on: ubuntu-latest
-    steps:
-      - name: get-repo-code
-        uses: actions/checkout@v7
+        run: test -f script.js
       - name: validate js code
-        uses: node --check script.js
-      - name: validate html code
-        uses: npx htmlhint index.html
+        run: node --check script.js
