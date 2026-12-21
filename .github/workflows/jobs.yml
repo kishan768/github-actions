@@ -1,4 +1,4 @@
-name: jobs test
+name: job test
 on: push
 jobs:
   validate-html:
